@@ -20,7 +20,7 @@
 5. [FPGA Engineering Reconstruction, Discrete Optimization, GPU Symbiosis, and Trade-off Analysis](#5-fpga-engineering-reconstruction-discrete-optimization-gpu-symbiosis-and-trade-off-analysis)
 6. [Promising Application Domains, Divergence Matrix, and Open Problems](#6-promising-application-domains-divergence-matrix-and-open-problems)
 7. [Glossary, Abbreviations, and References](#7-glossary-abbreviations-and-references)
-8. [Appendix A. Practical Engineering Calculations and Benchmark for PYNQ-Z1 (`XC7Z020`)](#appendix-a-practical-engineering-calculations-and-benchmark-for-pynq-z1-xc7z020)
+8. [Appendix A. Practical Engineering Calculations and Benchmark for PYNQ-Z1 (XC7Z020)](#appendix-a-practical-engineering-calculations-and-benchmark-for-pynq-z1-xc7z020)
 
 ---
 
