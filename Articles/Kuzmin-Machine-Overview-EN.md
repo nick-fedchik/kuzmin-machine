@@ -293,7 +293,7 @@ This historical retrospective establishes the starting point for rigorous mathem
 
 This section formalizes the conceptual description of the Kuzmin Machine in the language of mathematical structures and computability theory. It covers the algebraic tuple of the model, operational semantics ($\Omega$) and zeroth-order event logic, Structural Operational Semantics (SOS) rules, the constructive Turing Machine simulation sketch, and concurrency criteria (Bernstein's conditions and Brent's theorem) compared against related computing paradigms — in order to establish strict boundaries on expressive power and concurrent execution.
 
-### 2.1. Algebraic Model, Operational Semantics ($\Omega$), and Zeroth-Order Event Logic
+### 2.1. Algebraic Model, Operational Semantics (Ω), and Zeroth-Order Event Logic
 
 **Motivation and Subject of Modeling.** Because M. Yu. Kuzmin's primary materials describe the concept through intuitive diagrams, examples, and informal rules, a unified mathematical basis is needed to rigorously verify correctness, parallelism, and hardware realizability. The subject of modeling is a reactive computing system without a global Program Counter $PC$, in which computations are triggered by events over the state of addressed concepts and propagate via a subscription network.
 
@@ -331,7 +331,7 @@ where:
 
 ---
 
-### 2.2. Derived Structural Operational Semantics (SOS) and Boundaries of the "Big Dot" (`•`)
+### 2.2. Derived Structural Operational Semantics (SOS) and Boundaries of the "Big Dot" (•)
 
 This subsection uses **SOS (*Structural Operational Semantics*)** — a standard formalism in programming language theory that defines execution via inference rules written as fractions (premises above the line, resulting transition of state $\Sigma$ and queue $\mathcal{Q}$ below the line). Applying SOS here unambiguously captures the phase ordering of pre-subscriptions, base addressing (`→`/`←`), and post-subscriptions relative to the "Big Dot" (`•`) barrier without natural-language ambiguity.
 
@@ -530,37 +530,37 @@ flowchart TD
 
 > *Fig. 3.0a. Verification tree of the six core KM hypotheses ($\mathcal{H}_1 \dots \mathcal{H}_6$):* summary of theoretical claims and formal/bench verification outcomes.
 
-### 3.1. Hypothesis $`\mathcal{H}_1`$: Side-Effect-Free Event Evaluation
+### 3.1. Hypothesis H1: Side-Effect-Free Event Evaluation
 
 * **Author's claim:** evaluating event conditions $`w_i(U)`$ does not mutate memory and can run in parallel across all events of a concept.
 * **Scientific-technical assessment and boundaries:** the combinational predicate unit `::` inside `CME` evaluates conditions without mutating memory ($`W(\mathrm{pred}) = \emptyset`$), satisfying Bernstein's independence conditions (§2.4) for the evaluation phase. However, side-effect-free predicate evaluation *does not eliminate potential data races inside subscription bodies* that mutate shared memory.
 * **Status:** **Confirmed for predicates (TRL 3)**.
 
-### 3.2. Hypothesis $`\mathcal{H}_2`$: Turing Completeness (`Class MT`)
+### 3.2. Hypothesis H2: Turing Completeness (Class MT)
 
 * **Author's claim:** a chain of concepts can simulate an arbitrary Turing Machine (TM).
 * **Scientific-technical assessment and boundaries:** the author's `Class MT` (§2.3) is a conceptual sketch: the literal notation on Slide 14 leaves the old head marker intact, producing two heads in one step. A rigorous Turing-completeness proof requires explicit clearing `¤.Q ← _`, step atomicity, a rule for $d=0$, and unboundedly extensible `:` addressing.
 * **Status:** **Constructive sketch (formal proof open)**.
 
-### 3.3. Hypothesis $`\mathcal{H}_3`$: "Nondeterministic Turing Machine (NTM)" and Parallelism Model
+### 3.3. Hypothesis H3: "Nondeterministic Turing Machine (NTM)" and Parallelism Model
 
 * **Author's claim:** the author's early name for the model was "controlled nondeterministic Turing machine" (NTM).
 * **Scientific-technical assessment and boundaries:** in a [DOU forum reply](../Research/sources/author/dou/dou-35914.md), M. Yu. Kuzmin clarified that he meant *parallel execution* of reactions. Comparison with `PRAM` via shared memory is the reviewer's analogy (§2.3), not the author's classification. Unlike a theoretical NTM, parallel subscriptions in the KM share memory and do not provide a polynomial-time algorithm for NP-complete problems.
 * **Status:** **Clarified: parallelism is not the NTM acceptance criterion**.
 
-### 3.4. Hypothesis $`\mathcal{H}_4`$: Minimal Latency of Event-Driven Addressing
+### 3.4. Hypothesis H4: Minimal Latency of Event-Driven Addressing
 
 * **Author's claim:** direct event-driven addressing is faster than sequential instruction fetch and condition checking on a CPU.
 * **Scientific-technical assessment and boundaries:** on the testbench, `CFG-R` achieved `10..20 ns` pin-to-pin, and `CFG-P` took `8` cycles from service start to decision (`80 ns` at `100 MHz`). `MMIO` bus transfer and `Linux` userspace timings were measured between different endpoints (see [Appendix A.5](#a5-laboratory-latency-benchmark-on-zynq-7000-fclk0--100-mhz)), and in §5.5 a direct batched C99 call on `Cortex-A9` outperforms `CFG-P` on a short cascade without OS scheduling.
 * **Status:** **Delays measured for specific configurations; global minimality unproven**.
 
-### 3.5. Hypothesis $`\mathcal{H}_5`$: Adaptive Expression Parallelization (`SR`/`SP` + *Graceful Serial Fallback*)
+### 3.5. Hypothesis H5: Adaptive Expression Parallelization (SR/SP + Graceful Serial Fallback)
 
 * **Author's claim:** complex expressions split into parallel stack lines `SR`, and when all cores are busy, the current core executes them locally.
 * **Scientific-technical assessment and boundaries:** *Work-First Serial Fallback* (§4.1) is engineering-sound and prevents pool starvation for acyclic expressions, but a full-scale `SR/SP` stack RTL fabric has not yet been synthesized in hardware.
 * **Status:** **Engineering-justified (stack RTL open)**.
 
-### 3.6. Hypothesis $`\mathcal{H}_6`$: Phase Ordering (`•`) and Anti-Looping
+### 3.6. Hypothesis H6: Phase Ordering (•) and Anti-Looping
 
 * **Author's claim:** the "Big Dot" (`•`) enforces phase order, while self-trigger suppression prevents infinite loops.
 * **Scientific-technical assessment and boundaries:** on 13.11.2026, the author clarified `•` as a post-addressing barrier (§2.2). In the hardware core, the *Fail-Closed* gate `kpol_txn_gate_v2` is formally proven (`Z3`), yet for full `A • B` semantics the exact `BUSY` release instant is not yet formalized and termination of arbitrary cyclic cascades is not guaranteed.
@@ -574,7 +574,7 @@ This consolidated verification shows that local predicate properties and the har
 
 This section bridges theory and verified hypotheses to practical computation. It examines the target dual-stack virtual machine (`SP`/`SR`, rendezvous, and *Graceful Serial Fallback*) and its current mapping onto hardware and software platforms (microcontrollers, `Dual-Port BRAM` FPGAs, and the `EKPOL`/`VMK` toolchain) — clearly separating what exists as a target VM design from what already runs in hardware and software.
 
-### 4.1. Dual-Stack Descriptor (`SP` / `SR`), Inter-Stack Rendezvous, and *Graceful Serial Fallback* `[Target VM Model]`
+### 4.1. Dual-Stack Descriptor (SP / SR), Inter-Stack Rendezvous, and Graceful Serial Fallback [Target VM Model]
 
 Upon event activation, the target VM constructs a **subscription descriptor**: a shared **parameter stack ($SP$)** for `@`-arguments and local concepts, plus one or more **subscription lines** $`L_m = (O_m, SR_m)`$ each with its own instruction stream $`O_m`$ and private arithmetic stack $`SR_m`$.
 
@@ -610,7 +610,7 @@ The dual-stack mechanism defines the target VM execution model; the next subsect
 
 ---
 
-### 4.2. Platform Mapping: Harvard MCUs, `Dual-Port BRAM` FPGAs, and the `EKPOL` / `VMK` Stack `[TRL 3 Implementation]`
+### 4.2. Platform Mapping: Harvard MCUs, Dual-Port BRAM FPGAs, and the EKPOL / VMK Stack [TRL 3 Implementation]
 
 Practical realization of the KM model spans three tracks: software compilation for microcontrollers, a hardware pipeline in FPGA block RAM, and the developer toolchain.
 
@@ -645,7 +645,7 @@ flowchart LR
 
 This section is dedicated to practical hardware reconstruction of the Kuzmin Machine on a commercial FPGA (`Xilinx Zynq-7000`) and in a heterogeneous FPGA + GPU loop. It covers spatial many-core scaling, mechanisms for overcoming the *Callback Bottleneck*, the mathematical model of discrete queue and latency optimization, persistent GPU warp experiments, a comparative benchmark against CPU and register RTL, and an engineering trade-off analysis — in order to evaluate the real cost and limits of hardware implementation.
 
-### 5.1. Mapping the Model onto FPGA (`CME` + `BRAM`) and Spatial Many-Core Architecture
+### 5.1. Mapping the Model onto FPGA (CME + BRAM) and Spatial Many-Core Architecture
 
 In the FPGA reconstruction, reactions are computed by a **shared micro-engine (`CME`) next to passive `BRAM`** (unlike a fixed-behavior peripheral register `MMIO`, the response here is determined by a loaded descriptor table). Below is the correspondence between the theoretical KM model elements and their commercial FPGA realization:
 
@@ -670,7 +670,7 @@ Thus, cluster organization scales throughput by distributing `BRAM` banks, thoug
 
 ---
 
-### 5.2. Overcoming the *Callback Bottleneck* and Parametric `SUBSCRIBERS` Encoding
+### 5.2. Overcoming the Callback Bottleneck and Parametric SUBSCRIBERS Encoding
 
 To prevent cascading subscriptions from choking the system, the engineering reconstruction relies on four mechanisms:
 1. **Predicate Gating:** the combinational predicate unit `::` in `CME` blocks false subscriptions before they enter the crossbar or `Bus_out`.
@@ -735,7 +735,7 @@ This analytical framework establishes stability criteria for an isolated FPGA cl
 
 ---
 
-### 5.4. Two-Bus Heterogeneous Model and FPGA + GPU Symbiosis (`Jetson AGX Orin`)
+### 5.4. Two-Bus Heterogeneous Model and FPGA + GPU Symbiosis (Jetson AGX Orin)
 
 When the number of compute-heavy subscribers exceeds the FPGA logic budget, the system splits into a fast local reflex loop and an external offload bus to an MCU or GPU (Fig. 5.4a).
 
@@ -786,7 +786,7 @@ Here $`\text{WCET}_{\text{callback}}`$ is measured in MCU cycles per call; the p
 
 ---
 
-### 5.5. Comparative Benchmark and Area Crossover Estimate (`XC7Z020`)
+### 5.5. Comparative Benchmark and Area Crossover Estimate (XC7Z020)
 
 In [Study #254](../Research/studies/comparative-baseline-254/report.md), states and counters of an identical cascade $`C_0 \to C_1 \to C_2 \to C_3`$ were cross-checked across four implementations. Timing boundaries differ: batched direct C99 calls on ARM, thread wake-up **plus computation** in Linux, and RTL simulation service cycles on FPGA. Area and $F_{\max}$ for both hardware variants were obtained post-P&R; `CFG-P-HA` is listed separately for reference.
 
@@ -806,7 +806,7 @@ In [Study #254](../Research/studies/comparative-baseline-254/report.md), states 
 
 ---
 
-### 5.6. Engineering Strengths and Vulnerabilities (*Trade-off Analysis*)
+### 5.6. Engineering Strengths and Vulnerabilities (Trade-off Analysis)
 
 Summarizing the practical implementation and benchmark results, below are the key architectural strengths and systemic limitations.
 
@@ -833,7 +833,7 @@ Thus, the model yields its greatest gains in specialized hardware loops with non
 
 This concluding section synthesizes the theoretical analysis and hardware reconstruction. It examines potential application domains, the current Technology Readiness Level (`TRL 3`), the divergence matrix between the author's design and the implemented profile, and open scientific-engineering tasks — in order to establish honest project boundaries and future research directions.
 
-### 6.1. Five Promising Application Domains for the `ECA + Dataflow/Reduction + PRAM` Hybrid
+### 6.1. Five Promising Application Domains for the ECA + Dataflow/Reduction + PRAM Hybrid
 
 These are candidate applications rather than bench-proven results in those industries. Below, the prototype property to build upon and what remains unverified are listed separately.
 
@@ -955,11 +955,11 @@ This section provides the document's reference apparatus: a glossary of key term
 
 ---
 
-## Appendix A. Practical Engineering Calculations and Benchmark for PYNQ-Z1 (`XC7Z020`)
+## Appendix A. Practical Engineering Calculations and Benchmark for PYNQ-Z1 (XC7Z020)
 
 Below is an end-to-end parametric calculation for the **Digilent PYNQ-Z1** (`Xilinx Zynq-7000 XC7Z020-1CLG400C`) laboratory platform, cleanly separating datasheet constants (`DS190`), synthesized single-core parameters (`Yosys`), and scenario model assumptions (pre-route estimates for $N = 8..23$).
 
-### A.1. Datasheet Resources of `XC7Z020-1CLG400C`
+### A.1. Datasheet Resources of XC7Z020-1CLG400C
 
 Below are the baseline datasheet limits of the programmable logic (`PL`) and `PYNQ-Z1` board interfaces:
 - **PL Logic:** $`\mathrm{LUT}_{\mathrm{total}} = 53\,200`$ (`LUT6`), $`\mathrm{FF}_{\mathrm{total}} = 106\,400`$ *(pre-route `Estimated number of LCs` in `Yosys` is not identical to physical `LUT6` slots after `nextpnr` P&R)*.
@@ -978,21 +978,21 @@ Logic synthesis of a single `CFG-P` core yields the following resource usage and
 
 These single-node parameters serve as inputs for the queue-stability evaluation below.
 
-### A.3. Scenario Calculation of Queue Stability ($\rho < 1$)
+### A.3. Scenario Calculation of Queue Stability (rho < 1)
 Assume 10M external events/s arrive via a Poisson process; in the model, each activation has an average of two potential subscribers and firing probability 0.1 each. This is a general-network scenario, not `KPOL-CME-2`, which allows at most one immediate `on change` successor.
 1. Subcriticality: $m = 2 \times 0.1 = 0.2 < 1$.
 2. Each external event induces on average $1/(1-0.2)=1.25$ services including the initial one. Demand equals **12.5M services/s**; this is not measured throughput.
 3. With one bank, $\rho=1$. Splitting **all** services evenly across two identical banks gives $`\rho_1=\rho_2=0.5`$. Only under additional $M/D/1$ assumptions per bank (Poisson arrivals, constant `80 ns` service, unbounded queue), mean waiting time **before** service is $`80 \times 0.5/[2(1-0.5)]=40\text{ ns}`$.
 4. Poisson external events do not make spawned cascades Poisson. If all requests hit one of two banks, utilization becomes `(1; 0)` rather than `(0.5; 0.5)`. Thus, the calculation guarantees neither sufficiency of two cores nor zero loss: when a FIFO fills, a managed source can wait, whereas a pulse on an unmanaged input can be dropped ([queue retention analysis](../Engineering/validation/kpol-cme/queue-retention-151/report.md)).
 
-### A.4. Pre-Route Resource Model Limit and Sensitivity of $N$
+### A.4. Pre-Route Resource Model Limit and Sensitivity of N
 Taking `1 597 Estimated LCs` **for estimation** as the nominal node cost, adding nominal crossbar cost $`R_{\mathrm{xbar}}(N) \approx 12.5N^2`$, and budgeting $0.85 \times 53\,200 = 45\,220$ units gives $43\,344$ (`81.5%`) at $N=23$ and $45\,528$ (`85.6%`) at $N=24$. Hence $`N_{\mathrm{model-max}}=23`$ is a formula ceiling, not measured die capacity: `Estimated LCs`, datasheet `LUT6`, and post-route `SLICE_LUTX` are distinct counters.
 
 For a 16-channel scenario $`\lambda_{\text{ext}} = 120\text{ MHz}`$ ($`\lambda_{\text{effective}} = 150\text{ MHz}`$, $`N_{\text{min-stable}} = 13`$) and objective $`J(N) = \frac{N \cdot 1\,597 + 12.5 N^2}{53\,200} + 0.008 \cdot \mathbb{E}[T_{\text{wait}}(N)]`$:
 - with an artificial cap $`N_{\text{eff}} = \min(N, 16)`$, the minimum occurs at **$N = 16$** ($J(16) = 1.5005$, $\rho = 0.75$, $`\mathbb{E}[T_{\text{wait}}] = 120\text{ ns}`$);
 - for an independent-request stream without a global Dilworth ceiling ($`N_{\text{eff}} = N`$), the minimum shifts to **$N = 22$** ($J(22) = 1.1581$, $\rho = 0.545$, $`\mathbb{E}[T_{\text{wait}}] = 48\text{ ns}`$).
 
-### A.5. Laboratory Latency Benchmark on `Zynq-7000` (`FCLK0 = 100 MHz`)
+### A.5. Laboratory Latency Benchmark on Zynq-7000 (FCLK0 = 100 MHz)
 
 The table below summarizes measured and calculated latencies across configurations of the `Zynq-7000` testbed (from the `CFG-R` hardware gate to the Linux software loop):
 

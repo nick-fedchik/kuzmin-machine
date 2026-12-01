@@ -564,7 +564,7 @@ flowchart LR
 * **Static analysis of A-scheme topology:** compile-time detection of potential *event storms*, rendezvous *deadlocks*, and estimation of WCET—the upper bound on cascade stabilization time under explicit assumptions.
 * **3-Valued Safety Logic:** native support for `True`, `False`, `Unknown` (unreliable sensor, line break, uninitialized concept) with automatic transition of output gates to `Fail-Closed`.
 
-### 11.3. Sovereign KPOL Language Concept: The `Problem — Solution — Proof` Triad
+### 11.3. Sovereign KPOL Language Concept: The Problem — Solution — Proof Triad
 * **Eliminating the semantic gap:** uniting requirement specification (`Problem`), algorithmic implementation (`Solution`), and formal proofs and mutation tests (`Proof`) in a single syntax tree (AST) following *Docs-as-Code*.
 * **Popperian falsification in the compiler (proposal):** SMT counterexample generation (Z3 / cvc5) and rule mutation testing. Target threshold is killing 100% of a predefined non-equivalent mutant set; this percentage is not a proof of full program correctness.
 * **Multi-projection code generation:** the sovereign `.kpol` frontend compiles into open verified target representations:
@@ -587,7 +587,7 @@ flowchart LR
 
 **How to read:** this is a desired release workflow, not a claim of an existing complete compiler. The list of checked properties, handling of unknown SMT results, and rules for excluding equivalent mutants must be established separately.
 
-### 11.4. Hardware Evolution (Prospective Directions Beyond Current `CFG-P`)
+### 11.4. Hardware Evolution (Prospective Directions Beyond Current CFG-P)
 * **Programmable concept table in BRAM:** separating the immutable hardware core (verified at RTL level) from the loadable binary rule image in `BRAM` eliminates FPGA resynthesis upon configuration change *(but does not eliminate the need to re-verify updated rule tables and safety contracts)*.
 * **Processor-Subsystem Independence (PS-Independence):** connecting physical I/O (`GPIO / SPI / ADC`) to the PL core without Linux or an ARM software bridge in the fast-reaction loop (implemented in single-core `CFG-P` for input `JA1` and outputs `JA2..JA4`).
 * **Prospective cybersecurity (not implemented):** future versions should consider cryptographic rule-image integrity verification (HMAC / Ed25519) and hardware access masks restricting which concepts can drive physical output pins.
@@ -599,7 +599,7 @@ flowchart LR
 > [!IMPORTANT]
 > Synthesizing the taxonomic analysis of Sections 1–11 with experimental silicon results outlines a **constructive, engineering-optimistic, and scientifically honest picture** of where, given current knowledge, it is worthwhile to apply the Kuzmin Machine and its related architectural class—**hybrids of event-production systems (`ECA`), dataflow/reduction machines (`Dataflow / Reduction`), and concurrent shared-memory rewriting systems (`PRAM`)**.
 
-### 12.0. Why the Hybrid Class (`ECA + Dataflow/Reduction + PRAM`) Has a Strong Niche
+### 12.0. Why the Hybrid Class (ECA + Dataflow/Reduction + PRAM) Has a Strong Niche
 
 * **Limits of classical von Neumann CPUs in reactive control:** classical processors (`x86`, `ARM`, `RISC-V`) excel at deep sequential algorithms, yet in reactive state monitoring across thousands of parameters they drown in OS overhead (`29..77 μs` scheduler jitter), interrupts, and branches.
 * **Turning control programs into a mathematically transparent finite transition graph:** the `ECA + Dataflow + PRAM` hybrid (whose KM core is a **Concept** with explicit undefined state `_`, pure side-effect-free predicates `::`, acyclic subscription cascades, and the `•` transaction barrier without imperative loops) offers two fundamental engineering advantages:
@@ -634,28 +634,28 @@ flowchart LR
 
 **How to read:** `80 ns` characterizes the deterministic 8-cycle loop of the synchronous FSM in `BRAM` (full pin-to-pin path on an idle queue is `105..115 ns`). The shadow bank updates in parallel via the bus port with zero pipeline stall cycles.
 
-### 12.2. Domain 2. Safety-Critical Automotive Electronics (`ISO 26262 ASIL-C/D`), Battery Management Systems (`BMS`), and Power Inverters
+### 12.2. Domain 2. Safety-Critical Automotive Electronics (ISO 26262 ASIL-C/D), Battery Management Systems (BMS), and Power Inverters
 * **Sectors:** high-voltage traction `BMS`, traction inverter protection (`SiC / IGBT`), zonal controllers on multi-core MCUs (`Infineon AURIX TC49x` `CSRM`/`PPU`, `NXP S32`, `ARM Cortex-R`).
 * **Core problem:** cascading diagnostics of battery stacks (`Cell -> Module -> Pack -> Contactor / Pyrofuse`) under tight reaction bounds and zero tolerance for misinterpreting lost data.
 * **Practical value of the KM hybrid:**
   * The **explicit undefined state `_`** (`valid_mask`) semantically prevents masking a temperature/voltage sensor fault or `isoUART` line break with a "magic zero";
   * Automatic generation of loop-free `MISRA-C99` (`--emit-c99`, `WCET = const`) paired with a machine-checkable `Z3` invariant certificate eliminates human coding errors in fault-interlock tables.
 
-### 12.3. Domain 3. Digital Energy, Smart Grids, Substation Relay Protection (`IEC 61850`), and Industrial ICS Interlocks
+### 12.3. Domain 3. Digital Energy, Smart Grids, Substation Relay Protection (IEC 61850), and Industrial ICS Interlocks
 * **Sectors:** selective relay protection and automation of digital substations (`IEC 61850`), microgrid inverter control (*Smart Grid*), emergency interlocks for steam/gas turbines, compressors, and chemical reactors.
 * **Core problem:** dozens of coupled threshold rules ($K \ge 26..64+$) must trip within guaranteed reaction bounds while allowing rapid setpoint reconfiguration for changing grid topologies without equipment shutdown or FPGA reflashing.
 * **Practical value of the KM hybrid:**
   * Constant `O(1)` logic area of the `BRAM` descriptor pipeline and `0` cycles internal jitter replace slow PLC scan loops;
   * The shadow `BRAM` bank swaps selective protection setpoints in `1` cycle at inter-event boundaries without interrupting monitoring.
 
-### 12.4. Domain 4. Ultra-Low-Latency Network Gateways (*SmartNIC*), Pre-Trade Risk Control, and Physics Experiment Triggers
+### 12.4. Domain 4. Ultra-Low-Latency Network Gateways (SmartNIC), Pre-Trade Risk Control, and Physics Experiment Triggers
 * **Sectors:** hardware NICs and firewalls (*Stateful Event Firewalls / SmartNIC*), exchange *FPGA Pre-Trade Risk Checks*, high-speed event trigger selection in high-energy physics and laser-optical diagnostics.
 * **Core problem:** inspecting streams of packets, transactions, or detector pulses against $K \ge 26..64+$ rules at nanosecond latency with frequent limit updates.
 * **Practical value of the KM hybrid:**
   * At $K \ge 26..64+$ rules, the `BRAM` descriptor pipeline beats hardwired register RTL in both die area (`39.5% SLICE_LUTX` and `78.3% SLICE_FFX` savings at $K=64$) and frequency (`> 100 MHz` vs. single-cycle multiplexer drop to `59..72 MHz`);
   * Key operational advantage: updating risk limits or packet filters in nanoseconds via `BRAM` instead of hours of FPGA bitstream resynthesis.
 
-### 12.5. Domain 5. Heterogeneous HIL Complexes, Radar-Optical Sensor Fusion, and *Safety IR* Compilers
+### 12.5. Domain 5. Heterogeneous HIL Complexes, Radar-Optical Sensor Fusion, and Safety IR Compilers
 * **Sectors:** *Hardware-in-the-Loop* testbeds, radar-optical target tracking and active interference suppression, critical-system CAD (*Safety Engineering Toolchains*).
 * **Core problem:** combining nanosecond input invariant gating with massively parallel processing of hundreds of numeric channels (PID loops, IIR filters, Schmitt triggers) while maintaining strict consistency across formal model, FPGA code, and MCU code.
 * **Practical value of the KM hybrid:**
@@ -684,7 +684,7 @@ Synthesizing the taxonomic analysis of Sections 1–11 and empirical comparative
 > **One-Sentence Summary:**
 > **The Kuzmin Machine is neither a universal CPU/language replacement nor merely a "hardware board": by origin it is a shared-memory reactive paradigm (emulable as a `C`/`Rust` library for state-graph clarity), but it delivers measurable superiority over existing approaches specifically as a specialized co-design—"static KPOL DSL with Z3 certificate + active FPGA `BRAM` tables (with zero-stall hot update and pipelined cluster) + persistent GPU warps + loop-free C99 codegen (`--emit-c99`) for MCU safety cores"—in hard real-time systems with tens to hundreds of reprogrammable protection and control rules.**
 
-### 12.8. Scientific Value and Optimistic Engineering Outlook of the `ECA + Dataflow/Reduction + PRAM` Hybrid
+### 12.8. Scientific Value and Optimistic Engineering Outlook of the ECA + Dataflow/Reduction + PRAM Hybrid
 
 Comparing the Kuzmin Machine with classical and non-orthodox computing models supports a constructive closing conclusion:
 
