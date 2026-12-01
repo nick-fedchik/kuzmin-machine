@@ -951,7 +951,7 @@ xychart-beta
 14. **Berry G., Gonthier G.** (1992). *The Esterel Synchronous Programming Language.* Sci. Comput. Program., 19(2), 87–152. [DOI](https://doi.org/10.1016/0167-6423(92)90005-v).
 15. **Bienaymé I.-J.** (1845); **Watson H. W., Galton F.** (1874). *On the Probability of the Extinction of Families.* [DOI](https://doi.org/10.2307/2841222).
 16. **Sipser M.** (2013). *Introduction to the Theory of Computation* (3rd ed.). Cengage Learning.
-17. **Федчик М.** Супутні публікації каталогу: [порівняльний огляд споріднених машин (`Similar_Machines_to_KM.md`)](Similar_Machines_to_KM.md), [повна стаття DOU (`DOU_Article_Kuzmin_Machine_UA.md`)](DOU_Article_Kuzmin_Machine_UA.md) та [популярна стаття DOU (`DOU_Article_Kuzmin_Machine_Popular_UA.md`)](DOU_Article_Kuzmin_Machine_Popular_UA.md).
+17. **Федчик М.** Супутні публікації каталогу: [порівняльний огляд споріднених машин (`Similar_Machines_to_KM.md`)](Similar_Machines_to_KM.md), [зіставлення `KPOL` і `SystemVerilog` (`KPOL-vs-SystemVerilog.md`)](KPOL-vs-SystemVerilog.md) та [стаття для спільноти DOU (`DOU_Article_Kuzmin_Machine_UA.md`)](DOU_Article_Kuzmin_Machine_UA.md).
 
 ---
 

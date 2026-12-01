@@ -951,7 +951,7 @@ This section provides the document's reference apparatus: a glossary of key term
 14. **Berry G., Gonthier G.** (1992). *The Esterel Synchronous Programming Language.* Sci. Comput. Program., 19(2), 87–152. [DOI](https://doi.org/10.1016/0167-6423(92)90005-v).
 15. **Bienaymé I.-J.** (1845); **Watson H. W., Galton F.** (1874). *On the Probability of the Extinction of Families.* [DOI](https://doi.org/10.2307/2841222).
 16. **Sipser M.** (2013). *Introduction to the Theory of Computation* (3rd ed.). Cengage Learning.
-17. **Fedchyk M.** Companion catalog publications: [comparative survey of related machines (`Similar_Machines_to_KM-EN.md`)](Similar_Machines_to_KM-EN.md), [KPOL vs. SystemVerilog comparison (`KPOL-vs-SystemVerilog-EN.md`)](KPOL-vs-SystemVerilog-EN.md), [full DOU article (`DOU_Article_Kuzmin_Machine_UA.md`)](DOU_Article_Kuzmin_Machine_UA.md), and [popular DOU article (`DOU_Article_Kuzmin_Machine_Popular_UA.md`)](DOU_Article_Kuzmin_Machine_Popular_UA.md).
+17. **Fedchyk M.** Companion catalog publications: [comparative survey of related machines (`Similar_Machines_to_KM-EN.md`)](Similar_Machines_to_KM-EN.md), [KPOL vs. SystemVerilog comparison (`KPOL-vs-SystemVerilog-EN.md`)](KPOL-vs-SystemVerilog-EN.md), and [DOU community article (`DOU_Article_Kuzmin_Machine_UA.md`)](DOU_Article_Kuzmin_Machine_UA.md).
 
 ---
 
