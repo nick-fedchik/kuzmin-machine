@@ -1,7 +1,7 @@
 # Survey of Related Conceptual Computing Machines and Architectural Precursors to the Kuzmin Machine
 
-* **Date:** 2026-11-09
-* **Version:** 1.3.0
+* **Date:** 2026-12-05
+* **Version:** 1.6.0
 * **WP Type:** Report / Analysis
 * **Status:** Internal comparative-analytical and theoretical survey
 * **Compiler:** Research AI Assistant Antigravity
@@ -29,6 +29,7 @@ flowchart TD
     MK --- G5["5. Actors & Concept-Oriented<br/>(Hewitt, Agha, Savinov)"]
     MK --- G6["6. Associative & PIM<br/>(STARAN, Connection Machine)"]
     MK --- G7["7. Stack Hardware & CSP<br/>(Novix, INMOS Transputer)"]
+    MK --- G8["8. Neuromorphic & Memory-Centric<br/>(Loihi 2, NorthPole, SpiNNaker)"]
 
     style MK fill:#fff3e0,stroke:#e65100,stroke-width:2px
     style G1 fill:#e3f2fd,stroke:#1565c0
@@ -38,6 +39,7 @@ flowchart TD
     style G5 fill:#fbe9e7,stroke:#d84315
     style G6 fill:#e0f2f1,stroke:#00695c
     style G7 fill:#eceff1,stroke:#455a64
+    style G8 fill:#fce4ec,stroke:#ad1457
 ```
 
 ---
@@ -467,6 +469,39 @@ For accurate positioning of the KM in modern computer architecture, three closel
 2. **Event-Triggered (ETA) vs. Time-Triggered Architectures (TTA, Hermann Kopetz):** in Kopetz's real-time systems theory, event-triggered architectures (ETA) react to external changes with minimal idle polling, but risk *event showers* and nondeterministic queue overloads compared to TTA schedules. KM inherits this classic ETA dilemma and attempts to bound it via hardware predicate gating, the `•` barrier, and the author's target *backpressure* policy without event loss.
 3. **Hardware / Software Transactional Memory (HTM / STM):** transactional memory executes speculative shared-memory accesses with rollback upon read/write conflict. Unlike HTM, the KM model does not include speculative execution or a group transaction rollback log, relying instead either on a local admission interlock (`kpol_txn_gate_v2`) or on deterministic serialization of the input queue (under the author's rule for concurrent writes without implicit locks, avoiding logical races rests on the programmer).
 
+### 8.4. Contemporary Neuromorphic and Memory-Centric Systems
+
+Loihi 2, IBM NorthPole, and SpiNNaker are useful contemporary comparison points for parallelism, events, and bringing memory closer to computation. They are not implementations of the Kuzmin Machine and do not establish its novelty or superiority: their models and target workloads differ.
+
+| System | Relevant similarity | Important difference from KM |
+| :--- | :--- | :--- |
+| **Intel Loihi 2 / Hala Point** | Loihi 2 has asynchronous neuromorphic cores, local memory resources, and event-message communication; Hala Point scales this architecture to a system with 1,152 Loihi 2 chips. | The cores specialize in spiking neural networks. Loihi 2 also includes microprocessor cores, and Hala Point includes auxiliary x86 processors; describing the system as a complete "rejection of von Neumann" would overstate the case. |
+| **IBM NorthPole** | An inference architecture with computation and memory on the same chip, reducing reliance on off-chip memory access. | It is a specialized neural-network accelerator, not a general-purpose network of concepts with arbitrary predicates and subscriptions. |
+| **SpiNNaker / SpiNNaker 2** | Scalable parallel systems for neural-network simulation; SpiNNaker 2 uses Arm Cortex-M4 cores. | "Arm-based" describes the processor cores used; it does not mean SpiNNaker is an Arm product line of neuromorphic processors. Its computational model focuses on neural simulation. |
+
+**Shared with KM:** event activation, parallel execution, and an effort to reduce unnecessary data movement. **Not equivalent:** spiking-neural computation is not the same as the KM model of "concept state → predicate → subscription." Shared architectural motivations justify including these systems in the survey, but do not establish equivalence.
+
+#### FPGAs as an Implementation Platform, Not a Computational Model
+
+Altera Agilex is an FPGA family on which specialized engines can be implemented, but an FPGA by itself is neither a neuromorphic architecture nor an alternative to von Neumann. Agilex 7 documentation describes **M20K**, **MLAB**, and **eSRAM** memory blocks; eSRAM is available only in selected devices. **BRAM** is the term commonly associated with Xilinx; for Agilex, use the specific Altera memory-block names.
+
+Choosing an FPGA as the target platform does not demonstrate that a particular model is superior. A meaningful comparison needs the same tasks and conditions, the exact device configuration, synthesis and implementation reports, a latency-measurement method, and comparison against straightforward RTL or an appropriate PLC. Core-internal latency is not the same as end-to-end system latency from input to output.
+
+#### Memristors and the Memory Wall: Context, Not Evidence of Architectural Kinship
+
+Leon Chua theoretically described the memristor in 1971; HP's well-known work on the physical manifestation of memristive behavior in nanoscale systems appeared in 2008. This is the history of a circuit element, not of a ready-made event-driven computing architecture.
+
+The **Memory Wall** describes the gap between processor-performance growth and DRAM-access characteristics; explaining it only as RAM having a lower clock frequency is inaccurate. A typical cache SRAM cell may use six transistors, but that does not mean the entire cache consists only of such cells or has a universal share of chip area or energy consumption. Claims such as "more than half the die" or "more than 80% of energy" require a specific processor, workload, and measurement source.
+
+**Sources for this subsection:**
+
+* Intel, [*Taking Neuromorphic Computing to the Next Level with Loihi 2*](https://www.intel.com/content/www/us/en/research/neuromorphic-computing-loihi-2-technology-brief.html); Intel, [*Hala Point*](https://www.intc.com/news-events/press-releases/detail/1691/intel-builds-worlds-largest-neuromorphic-system-to).
+* IBM Research, [*NorthPole*](https://research.ibm.com/blog/northpole-ibm-ai-chip); D. S. Modha et al., [*Neural inference at the frontier of energy, space, and time*](https://doi.org/10.1126/science.adh1174), *Science*, 2023.
+* Arm, [*SpiNNaker and SpiNNcloud*](https://newsroom.arm.com/blog/spinncloud-ai-startup).
+* Altera, [*Agilex 7 Embedded Memory User Guide*](https://docs.altera.com/r/docs/683241/25.1/agilextm-7-embedded-memory-user-guide).
+* L. Chua, [*Memristor—The Missing Circuit Element*](https://doi.org/10.1109/TCT.1971.1083337), 1971; D. B. Strukov et al., [*The missing memristor found*](https://doi.org/10.1038/nature06932), *Nature*, 2008.
+* W. A. Wulf and S. A. McKee, [*Hitting the Memory Wall: Implications of the Obvious*](https://libraopen.library.virginia.edu/server/api/core/bitstreams/9a576fcb-5a03-4557-a055-3539d7e9c283/content), 1995.
+
 ---
 
 ## 9. Summary Comparison Matrix
@@ -480,8 +515,12 @@ For accurate positioning of the KM in modern computer architecture, three closel
 | **Linda (Tuple Space)** | Tuple pattern | Unstructured space | **No** | Independent processes | Blocking on `in` operation |
 | **Actors (Hewitt, Agha)** | Message in queue | Isolated actor memory | **No** | Asynchronous messages | Mailbox queue |
 | **Connection Machine** | Central SIMD controller | Logic in every cell | **Yes (one)** | Massive SIMD (64k cores) | Hypercube packet router |
+| **Neuromorphic systems (Loihi 2, SpiNNaker)** | Spike/neural event | Local memory near neuromorphic cores | **No single PC in the neural path; auxiliary CPUs are present** | Event-driven parallelism for neural networks | Defined by the specific neuron, synapse, and routing model |
+| **Memory-centric AI (IBM NorthPole)** | Neural-network inference operations | Distributed on-chip memory near compute units | Not directly comparable to a PC: this is an accelerator architecture | Spatial parallel execution of neural networks | Defined by the accelerator architecture and programming model |
 | **Forth / Novix NC4016** | Forth word stream | Two hardware stacks | **Yes** | Sequential stack stream | Not supported in hardware |
 | **Kuzmin Machine (KM)** | **Concept state change / addressing** | **Countable concept space** | **No** | **Event subscription lines + stack rendezvous** | **Fail-Closed hardware gate / programmer arbitration** |
+
+**Note:** Agilex and other FPGAs are not listed as computational models: they are programmable platforms on which different models can be implemented, including neuromorphic blocks or rule tables.
 
 ---
 
@@ -495,6 +534,7 @@ The analysis shows that the Kuzmin Machine combines time-tested computer science
    * A single-cycle `Fail-Closed` transaction gate on FPGA;
    * Automatic deterministic fallback of a multi-core expression onto a single processor under compute scarcity.
 3. **Main open challenge:** All historical precursors of the KM solved shared-access conflicts either by eliminating shared memory (Dataflow, Actors) or via heavy transactional schedulers (Active DBs). In the KM, memory arbitration when multiple subscriptions mutate shared concepts within one logical step remains an open theoretical and engineering problem.
+4. **Contemporary hardware neighbors:** Neuromorphic chips and memory-centric accelerators show that event-driven processing and locating computation near memory remain active design directions. They are not direct KM equivalents; comparisons should focus on specific semantics, target workloads, programmability, and measured results.
 
 ---
 
